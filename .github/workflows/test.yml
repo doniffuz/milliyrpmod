@@ -1,0 +1,15 @@
+name: Test
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile test
+        shell: cmd
+        run: |
+          cd gamemodes
+          ..\pawno\pawncc.exe t.pwn -i..\pawno\include -d0 -v2
