@@ -1,0 +1,18 @@
+name: Compile
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        shell: cmd
+        run: |
+          cd gamemodes
+          ..\pawno\pawncc.exe new.pwn -i..\pawno\include -i. -o..\MilliyRpMod.amx
+      - name: Upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MilliyRpMod
+          path: MilliyRpMod.amx
