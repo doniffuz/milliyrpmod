@@ -5,13 +5,14 @@ on:
 jobs:
   build:
     runs-on: windows-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Compile
         shell: cmd
         run: |
           cd gamemodes
-          ..\pawno\pawncc.exe new.pwn -i..\pawno\include -i. -o..\MilliyRpMod.amx
+          ..\pawno\pawncc.exe new.pwn -i..\pawno\include -i. -d0 -o..\MilliyRpMod.amx
       - name: Upload
         if: always()
         uses: actions/upload-artifact@v4
